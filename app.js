@@ -2,13 +2,12 @@ import dotenv from 'dotenv'
 import express from 'express'
 
 const app = express()
-const PORT = process.env.PORT || 4000;
-app.use(express.json());
+const PORT= process.env.PORT || 4000
+app.use(express.json())
 
 app.get('/home', (req, res) =>{
-    res.json({ message: `Backend connected successful` })
+    res.json({ message: `Welcome to home` })
 })
-
 
 //logs requests
 app.use((req, res, next) =>{
@@ -18,18 +17,20 @@ app.use((req, res, next) =>{
 })
 
 
-app.post('/register', (req, res) =>{
+app.post('/register', (req, res)=>{
     const { username, password, email } = req.body;
 
-    if ( !username || !password || !email )
-        return res.status(400).json({ error: `Missing fields` })
+    if( !username || !password || !email )
+        return res.status(404).json({ error: `Missing field` })
 
-        res.status(201).json({ 
-            message: `Welcome ${username}. You have successfully signed up!`,
-            echoed: req.body })
-        //since connection closed already, the following code trying to respond back to the client will cause an error.
+        res.status(201).json({message: 
+            `Welcome ${username}, sign in was successful!`,
+            echoed: req.body})
+
+        //since connection closed already, the below code trying to respond back to the client will cause an error; hence the echoed:req.body.
         // res.send({ echoed: req.body })
 })
+
 
 
 app.get('/user/:id', (req, res) => {
@@ -51,3 +52,14 @@ app.listen(PORT, ()=>{
 })
 
 
+app.post('/register', (req, res) =>{
+    const { username, password, email } = req.body;
+
+    if ( !username || !password || !email )
+        return res.status(400).json({ error: `Missing fields` })
+
+        res.status(201).json({ 
+            message: `Welcome ${username}. You have successfully signed up!`,
+            echoed: req.body })
+
+})
